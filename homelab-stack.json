@@ -1,10 +1,19 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "frigate",
+  "description": "Frigate network video recorder with local object detection for IP cameras.",
   "nixpkgs": "nixos-unstable",
   "apps_pinned": true,
-  "services": [{ "unit": "podman-frigate.service", "icon": "frigate" }],
+  "services": [
+    {
+      "unit": "podman-frigate.service",
+      "label": "Frigate",
+      "description": "NVR with realtime local object detection for IP cameras.",
+      "upstream": "https://frigate.video",
+      "icon": "frigate"
+    }
+  ],
   "grants": {
     "routes": [{ "host": "frigate", "port": 5000 }],
     "ports": [
