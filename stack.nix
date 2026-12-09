@@ -36,8 +36,7 @@ in
   systemd.tmpfiles.rules = [ "d /var/lib/frigate/config 0755 root root -" ];
 
   virtualisation.oci-containers.containers.frigate = {
-    # 0.18.2
-    image = "ghcr.io/blakeblackshear/frigate@sha256:fd60f99ffd4eb6c42360ed4e14953e270586f239309ab3983e55b2e97ffac09a";
+    image = "ghcr.io/blakeblackshear/frigate:0.18.2@sha256:fd60f99ffd4eb6c42360ed4e14953e270586f239309ab3983e55b2e97ffac09a";
     ports = [
       "5000:5000" # UI and API, unauthenticated; Caddy on the host fronts it
       "1984:1984" # go2rtc API
